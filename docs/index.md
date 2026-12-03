@@ -11,7 +11,7 @@ title: 主页
 
 
 - [简介](#introduction)
-    - [部署方法](#deploy)
+    - [PhysX](./physx.md)
     - [mkdocs简介](#mkdocs)
     - [播放视频](#videos)
 - [表格](#table)
