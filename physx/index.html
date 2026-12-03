@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="writer-html5" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="../img/favicon.ico" rel="shortcut icon"/>
+<title>PhysX：机器人和自动驾驶的开源多物理场底座 - OpenHUTB 文档模板</title>
+<link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/theme_extra.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
+<link href="../extra.css" rel="stylesheet"/>
+<script>
+        // Current page data
+        var mkdocs_page_name = "PhysX\uff1a\u673a\u5668\u4eba\u548c\u81ea\u52a8\u9a7e\u9a76\u7684\u5f00\u6e90\u591a\u7269\u7406\u573a\u5e95\u5ea7";
+        var mkdocs_page_input_path = "physx.md";
+        var mkdocs_page_url = null;
+      </script>
+<!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body class="wy-body-for-nav" role="document">
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side stickynav" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href=".."> OpenHUTB 文档模板
+        </a><div role="search">
+<form action="../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="搜索文档" title="Type search term here" type="text"/>
+</form>
+</div>
+</div>
+<div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="..">首页</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../mkdocs/">mkdocs简介</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift">
+<nav aria-label="Mobile navigation menu" class="wy-nav-top" role="navigation">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="..">OpenHUTB 文档模板</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li><a aria-label="Docs" class="icon icon-home" href=".."></a></li>
+<li class="breadcrumb-item active">PhysX：机器人和自动驾驶的开源多物理场底座</li>
+<li class="wy-breadcrumbs-aside">
+<a href="https://github.com/OpenHUTB/template/edit/master/docs/physx.md"> 编辑页面</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div class="section" itemprop="articleBody">
+<div><h1 id="physx机器人和自动驾驶的开源多物理场底座">PhysX：机器人和自动驾驶的开源多物理场底座</h1>
+<p>对工厂、城市乃至整个世界进行数字孪生建模涉及复杂的仿真，这些仿真必须精确地复制物体和系统的物理行为，而这正是构建物理人工智能的基础，进而驱动下一代自主系统。PhysX® 是一款功能强大的开源多物理场 SDK，可为机器人和自动驾驶汽车应用提供可扩展的仿真和建模功能。</p>
+<p><img alt="" src="./img/physX.gif"/></p>
+<p>基于 PhysX 模拟机器人将螺母拧到螺栓上的过程。</p>
+<h2 id="physx-的主要优势">PhysX 的主要优势</h2>
+<ul>
+<li>开源</li>
+</ul>
+<p>PhysX 是完全开源的，可以免费使用并与其他开发者分享作品，同时也可以将创新成果贡献给社区。</p>
+<ul>
+<li>统一 </li>
+</ul>
+<p>在统一的求解器框架下，对具有双向耦合相互作用的 FEM 软体、布料、粒子和流体进行模拟。</p>
+<ul>
+<li>可伸缩</li>
+</ul>
+<p>可在各种平台上运行，从移动 CPU 到高端 GPU，GPU API 通过 NVIDIA Isaac™ Lab 支持端到端强化学习</p>
+<ul>
+<li>准确</li>
+</ul>
+<p>通过强大的碰撞检测、堆叠和连接功能增强了仿真稳定性，同时还支持动量守恒和陀螺力。</p>
+<h2 id="physx-功能">PhysX 功能</h2>
+<p><div class="video-container"><video alt="type:video" autoplay="" controls="" loop="" style="position:relative;width:100%;height:22.172vw"><source src="./img/vehicle-dynamics.mp4" type="video/mp4"/></video></div></p>
+<div class="div" style="text-align: center">
+<i>
+车辆动力学。
+研究多体相互作用在重力等外力作用下的运动。PhysX 提供经业界验证的可扩展刚体模拟，支持 CPU 和 GPU。
+</i>
+</div>
+<p><div class="video-container"><video alt="type:video" autoplay="" controls="" loop="" style="position:relative;width:100%;height:22.172vw"><source src="../img/physx/soft-bodies.mp4" type="video/mp4"/></video></div></p>
+<div class="div" style="text-align: center">
+<i>
+软体动力学。有限元法（FEM）模拟软体可以建立精确高效的弹性可变形体模型。
+</i>
+</div>
+<p><div class="video-container"><video alt="type:video" autoplay="" controls="" loop="" style="position:relative;width:100%;height:22.172vw"><source src="../img/physx/ColibriPath1200.mp4" type="video/mp4"/></video></div></p>
+<div class="div" style="text-align: center">
+<i>
+软体动力学。有限元法（FEM）模拟软体可以建立精确高效的弹性可变形体模型。
+</i>
+</div>
+<p><div class="video-container"><video alt="type:video" autoplay="" controls="" loop="" style="position:relative;width:100%;height:22.172vw"><source src="../img/physx/CCT.mp4" type="video/mp4"/></video></div></p>
+<div class="div" style="text-align: center">
+<i>
+角色控制器。PhysX 中的运动学角色控制器允许虚拟化身在模拟世界中导航，并支持静态和动态模拟的身体。
+</i>
+</div>
+<p><div class="video-container"><video alt="type:video" autoplay="" controls="" loop="" style="position:relative;width:100%;height:22.172vw"><source src="../img/physx/particles_1a.webm" type="video/mp4"/></video></div></p>
+<div class="div" style="text-align: center">
+<i>
+基于位置的动力学。基于位置的动力学提供了一个灵活的框架，用于模拟各种现象，包括液体、颗粒材料、布料、刚体、可变形体等等。
+</i>
+</div>
+<p><div class="video-container"><video alt="type:video" autoplay="" controls="" loop="" style="position:relative;width:100%;height:22.172vw"><source src="../img/physx/custom-geometry.mp4" type="video/mp4"/></video></div></p>
+<div class="div" style="text-align: center">
+<i>
+自定义几何图形。利用各种内置几何体和灵活的回调机制，允许在模拟中使用自定义几何体类型。
+</i>
+</div>
+<p><div class="video-container"><video alt="type:video" autoplay="" controls="" loop="" style="position:relative;width:100%;height:22.172vw"><source src="../img/physx/nvidia-physx-sdk-blast.mp4" type="video/mp4"/></video></div></p>
+<div class="div" style="text-align: center">
+<i>
+断裂与破坏。Blast 是 PhysX 中提供的破坏和破碎库，旨在实现高性能、可扩展性和灵活性。
+</i>
+</div>
+<p><div class="video-container"><video alt="type:video" autoplay="" controls="" loop="" style="position:relative;width:100%;height:22.172vw"><source src="../img/physx/nvidia-physx-sdk-smoke-fire.mp4" type="video/mp4"/></video></div></p>
+<div class="div" style="text-align: center">
+<i>
+烟雾与火焰。Flow 能够实现逼真的可燃流体、烟雾和火焰模拟。Flow 是 PhysX SDK 的一部分。
+</i>
+</div>
+<p><div class="video-container"><video alt="type:video" autoplay="" controls="" loop="" style="position:relative;width:100%;height:22.172vw"><source src="../img/physx/rigid-bodies.mp4" type="video/mp4"/></video></div></p>
+<div class="div" style="text-align: center">
+<i>
+刚体动力学。分析重力等外力作用下的多体动力学。PhysX 提供可扩展的刚体仿真，支持 CPU 和 GPU，并拥有经行业验证的卓越性能。
+</i>
+</div>
+<p><img alt="" src="../img/physx/nvidia-physx-scene-query.jpg"/></p>
+<p>场景查询。使用 PhysX 射线投射、重叠和扫描功能，通过可自定义的过滤，在模拟环境中进行空间查询。</p>
+<p><div class="video-container"><video alt="type:video" autoplay="" controls="" loop="" style="position:relative;width:100%;height:22.172vw"><source src="../img/physx/joint.mp4" type="video/mp4"/></video></div></p>
+<div class="div" style="text-align: center">
+<i>
+关节。利用一系列常用的内置关节类型，并通过灵活的回调机制在 PhysX 中支持自定义关节。
+</i>
+</div>
+<p><div class="video-container"><video alt="type:video" autoplay="" controls="" loop="" style="position:relative;width:100%;height:22.172vw"><source src="../img/physx/articulation.mp4" type="video/mp4"/></video></div></p>
+<div class="div" style="text-align: center">
+<i>
+简化的坐标关节。简化的坐标关节可以对刚体树进行线性时间、保证无关节误差的模拟。
+</i>
+</div>
+<p><br/></p>
+<h2 id="physx-实现">PhysX 实现</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>CPU</th>
+<th>GPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>车辆动力学</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td>软体动力学（有限元法）</td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>烟雾和火焰 - PhysX 流</td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>场景查询</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td>刚体动力学</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>简化的坐标关节</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>角色控制器</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td>PBD（液体/布料/充气/形状匹配）</td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>关节</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>断裂与破坏 - PhysX 爆炸</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>自定义几何图形</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td>角色控制器</td>
+<td>✓</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="参考">参考</h2>
+<ul>
+<li><a href="https://developer.nvidia.com/physx-sdk">physx-sdk</a></li>
+</ul></div>
+</div>
+</div><footer>
+<hr/>
+<div role="contentinfo">
+<!-- Copyright etc -->
+<p>OpenHUTB 版权所有 © 2026</p>
+</div>
+</footer>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="Versions" class="rst-versions" role="note">
+<span class="rst-current-version" data-toggle="rst-current-version">
+<span>
+<a href="https://github.com/OpenHUTB/template" style="color: #fcfcfc">OpenHUTB</a>
+</span>
+</span>
+</div>
+<script src="../js/jquery-3.6.0.min.js"></script>
+<script>var base_url = "..";</script>
+<script src="../js/theme_extra.js"></script>
+<script src="../js/theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+<script src="../js/umlconvert.js"></script>
+<script src="../search/main.js"></script>
+<script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+</body>
+</html>
