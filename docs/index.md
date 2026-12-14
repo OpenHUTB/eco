@@ -12,7 +12,7 @@ title: 主页
 
 - [简介](#introduction)
     - [PhysX](./physx.md)
-    - [mkdocs简介](#mkdocs)
+    - [hercules](./hercules.md)
     - [播放视频](#videos)
 - [表格](#table)
     - [普通表格](#普通表格)
