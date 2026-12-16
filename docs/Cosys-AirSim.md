@@ -56,7 +56,7 @@ AirSim 最初由微软研究院于2017年开源，专为AI研究设计，支持�
 所有传感器可独立于车辆静态放置于环境中。对象可标记为对特定传感器“不可见”，便于针对性训练ML算法。
 
 
-![多层标记](./img/cosys_airsim/1_multi_layer_annotation.jpg)
+![传感器语义多层标记](./img/cosys_airsim/1_multi_layer_annotation.jpg)
 
 
 ![地面载具](./img/cosys_airsim/2_ground_vehicles.jpg)
