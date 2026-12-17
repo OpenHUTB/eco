@@ -154,7 +154,7 @@ Cosys-AirSim在开源AirSim基础上实现了：
 
 ## 参考
 
-* Jansen W., Verreycken E., Schenck A., Huebel N., Steckel J., Blanquart J.-E., Verhulst C. COSYS-AIRSIM: A REAL-TIME SIMULATION FRAMEWORK EXPANDED FOR COMPLEX INDUSTRIAL APPLICATIONS. arXiv:2303.13381v3 [cs.RO], 2023.
+* [COSYS-AIRSIM: A REAL-TIME SIMULATION FRAMEWORK EXPANDED FOR COMPLEX INDUSTRIAL APPLICATIONS](./paper/Cosys-AirSim.pdf)
 
 * 开源仓库：Cosys-Lab (2022) Cosys-AirSim：https://github.com/Cosys-Lab/Cosys-AirSim
 
