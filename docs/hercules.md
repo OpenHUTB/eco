@@ -64,7 +64,6 @@ HERCULES 包含三个逼真的世界——沙漠、森林和城市——每个�
 ![type:video](./img/hercules/forestdeer1.mp4)
 <div class="div" style="text-align: center">
 <i>
-野生动物。
 森林世界中的鹿类野生动物。
 </i>
 </div>
@@ -81,7 +80,7 @@ HERCULES 包含三个逼真的世界——沙漠、森林和城市——每个�
 
 
 
-### 流量
+### 交通
 
 ![type:video](./img/hercules/citycarspeds1.mp4)
 <div class="div" style="text-align: center">
@@ -353,5 +352,8 @@ HERCULES 支持 V2X 式协同感知，其中 车辆侧代理（例如在人行�
 基础设施侧无人机的激光雷达对序列进行了采样。
 
 
+## 参考
+
+* [HERCULES](https://github.com/lunarlab-gatech/HERCULES)
 
 
