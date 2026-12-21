@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="writer-html5" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="../img/favicon.ico" rel="shortcut icon"/>
+<title>有限元 - 机器学习在仿真结果预测中的部分应用 - OpenHUTB 文档模板</title>
+<link href="../css/theme.css" rel="stylesheet"/>
+<link href="../css/theme_extra.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
+<link href="../extra.css" rel="stylesheet"/>
+<script>
+        // Current page data
+        var mkdocs_page_name = "\u6709\u9650\u5143 - \u673a\u5668\u5b66\u4e60\u5728\u4eff\u771f\u7ed3\u679c\u9884\u6d4b\u4e2d\u7684\u90e8\u5206\u5e94\u7528";
+        var mkdocs_page_input_path = "fem.md";
+        var mkdocs_page_url = null;
+      </script>
+<!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body class="wy-body-for-nav" role="document">
+<div class="wy-grid-for-nav">
+<nav class="wy-nav-side stickynav" data-toggle="wy-nav-shift">
+<div class="wy-side-scroll">
+<div class="wy-side-nav-search">
+<a class="icon icon-home" href=".."> OpenHUTB 文档模板
+        </a><div role="search">
+<form action="../search.html" class="wy-form" id="rtd-search-form" method="get">
+<input aria-label="Search docs" name="q" placeholder="搜索文档" title="Type search term here" type="text"/>
+</form>
+</div>
+</div>
+<div aria-label="Navigation menu" class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="..">首页</a>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../mkdocs/">mkdocs简介</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<section class="wy-nav-content-wrap" data-toggle="wy-nav-shift">
+<nav aria-label="Mobile navigation menu" class="wy-nav-top" role="navigation">
+<i class="fa fa-bars" data-toggle="wy-nav-top"></i>
+<a href="..">OpenHUTB 文档模板</a>
+</nav>
+<div class="wy-nav-content">
+<div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
+<ul class="wy-breadcrumbs">
+<li><a aria-label="Docs" class="icon icon-home" href=".."></a></li>
+<li class="breadcrumb-item active">有限元 - 机器学习在仿真结果预测中的部分应用</li>
+<li class="wy-breadcrumbs-aside">
+<a href="https://github.com/OpenHUTB/template/edit/master/docs/fem.md"> 编辑页面</a>
+</li>
+</ul>
+<hr/>
+</div>
+<div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<div class="section" itemprop="articleBody">
+<div><h1 id="有限元---机器学习在仿真结果预测中的部分应用">有限元 - 机器学习在仿真结果预测中的部分应用</h1>
+<p>当今的工程师在产品设计中面临诸多挑战，包括日益复杂的系统、更严格的质量标准以及紧迫的开发周期。这些挑战要求实现快速且高效的设计迭代，而若采用传统流程，这一过程往往会极其耗时。此外，对精确有限元（Finite Element, FE）模型日益增长的需求，也进一步增加了复杂性。本文探讨了人工智能（AI）——特别是监督式机器学习——如何提供一种解决方案，从而在比传统有限元（FE）方法更短的时间内获得精确的仿真结果。文中介绍了五种源于汽车行业需求的具体应用，展示了人工智能在各类工程任务中的潜力。这些应用包括：</p>
+<p>(a) 预测整车正面碰撞障碍物试验结果；</p>
+<p>(b) 预测白车身（Body in White, BIW）的扭转刚度及扭转角；</p>
+<p>(c) 利用机器学习和 Carla 平台预测乘员安全性；</p>
+<p>(d) 优化并快速验证电动汽车侧梁（Rocker）的设计；</p>
+<p>(e) 预测白车身（BIW）的一阶扭转模态。</p>
+<p>通过利用既有的历史有限元（FE）数据，人工智能模型能够针对此类复杂研究进行快速预测，从而使工程师和设计师在项目早期阶段即可了解设计变更对整体结构的影响。这不仅能在不牺牲准确性的前提下显著缩减时间和成本，还有助于实现更高效、更有效的设计流程。</p>
+<h2 id="整车正面碰撞结果预测">整车正面碰撞结果预测</h2>
+<p>在车辆开发过程中，正面碰撞是各类有限元分析中最常见的一种。本研究通过训练机器学习模型，能够在无需进行完整有限元分析的情况下，快速预测理论设计方案在正面碰撞中的表现。这使得研究人员能够在不增加额外设计工作量或计算耗时的情况下，开展多种“假设性”方案（“what-if” studies）的性能评估。
+!(./img/fem/full_vehicle_crash.png)</p>
+<div class="div" style="text-align: center">
+<i>
+整车碰撞 @56.3 km/h
+</i>
+</div>
+<p><br/></p>
+<p>采用基于设计变量的数据驱动方法，并利用60组实验数据作为训练输入，构建了一套预测模型（称为“预测器”）。这些模型旨在预测车辆特定测量点处的最大侵入量。此外，还训练了另一套模型，用于预测驾驶员座椅固定点处的最大加速度。给定任意一组设计变量值，这些“预测器”即可输出相应的关键数值，从而无需运行求解器，有效省去了求解过程所需的时间。</p>
+<p>此外，还采用了预测模型来预测二维曲线图及全场标量（三维）结果，并通过有限元（FE）计算结果对这些预测值进行了验证。验证结果表明，在综合考量实验数量和设计变量的情况下，各类分析（包括关键数值、二维及三维结果）的预测值与有限元计算结果之间均展现出良好的准确性。</p>
+<p><img alt="塑性应变 ip1 的有限元（FE）计算结果" src="../img/fem/FE_result.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+塑性应变 ip1 的有限元（FE）计算结果
+</i>
+</div>
+<p><br/></p>
+<p><img alt="预测结果" src="../img/fem/prediction.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+预测结果
+</i>
+</div>
+<p><br/></p>
+<h2 id="白车身车身结构骨架扭转刚度及扭转角预测">白车身（车身结构骨架）扭转刚度及扭转角预测</h2>
+<p>在车辆白车身（BiW）的开发过程中，扭转刚度和扭转角属于最关键的参数指标。利用训练好的机器学习模型，可以对这些关键指标进行预测，其所需时间远少于重新设计并再次执行有限元（FE）分析所需的时间。本研究构建了一个用于静态分析的白车身模型，该分析涵盖了三种载荷工况：扭转、弯曲以及修正后的弯曲（即带有修正力矢量的弯曲）。</p>
+<p><img alt="扭转、弯曲、修正后的弯曲工况" src="../img/fem/torsion.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+扭转、弯曲、修正后的弯曲工况
+</i>
+</div>
+<p><br/></p>
+<p>在 ANSA 优化工具中，共定义了 8 个参数，用于通过网格变形（mesh morphing）来调整有限元（FE）模型的厚度及形状。通过生成 40 组实验（每组实验中设计变量的取值各不相同），构建出了训练数据集。</p>
+<p>利用基于设计变量的机器学习方法，并结合现有的 40 次仿真运行数据，训练出一组预测模型，用于预测扭转刚度、前后（FR）扭转角以及白车身（BiW）重量。此外，还训练了另一组模型，用于预测在弯曲工况下白车身关键点的位移。</p>
+<p>通过使用“预测”（Predict）功能，可以开展“假设分析”（what if studies），并快速筛选出具有最高扭转刚度的实验方案。同时，该功能还能预测扭转角及白车身（BiW）质量。结果表明，这些机器学习模型具有极高的准确性；这证实了此类预测模型在针对“最大化扭转刚度”这一目标进行参数化模型的设计探索与优化时，确实稳健且可靠。</p>
+<p><img alt="利用机器学习预测模型作为响应面模型进行的扭转刚度优化结果" src="../img/fem/optim_result.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+利用机器学习预测模型作为响应面模型进行的扭转刚度优化结果
+</i>
+</div>
+<p><br/></p>
+<h2 id="利用机器学习和-carla-预测乘员安全">利用机器学习和 Carla 预测乘员安全</h2>
+<p>本研究利用源自自动驾驶软件的实地数据进行耐撞性仿真，并通过整合机器学习技术，实现了比法规规定的碰撞测试更为深入的研究。Carla 是一款自动驾驶仿真软件，在重现和模拟真实交通意外场景方面表现出色；它涵盖了多种车型，并能提供<strong>碰撞发生前的数据</strong>，包括车辆的速度、位置和角度。</p>
+<p>将事故重构场景中的数据作为有限元碰撞分析的输入，从而得出关于乘员伤害的结果。通过构建包含多种有限元模型及各类碰撞场景的数据集（旨在评估乘员安全性），可用于训练能够预测乘员伤害的机器学习模型。随后，利用这些机器学习模型来优化乘员安全参数的控制，例如安全气囊的展开时机以及安全带的触发机制。</p>
+<p>本研究选取两辆轿车之间的追尾碰撞作为研究对象，因为这是最常见的交通事故类型。为了模拟此类碰撞场景的物理过程，使用了 Carla 的“场景运行器”（Scenario Runner）框架；在场景执行的每个时间步长内，提取了与碰撞相关的数据，包括各模拟车辆的速度、位置及角度信息。</p>
+<p><img alt="Carla：自动驾驶仿真软件界面。碰撞仿真" src="../img/fem/carla_collision.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+自动驾驶仿真软件 Carla 界面：碰撞仿真
+</i>
+</div>
+<p><br/></p>
+<p>基于包含假人、安全带和乘客安全气囊的参数化<strong>有限元模型</strong>，构建了一套试验设计（Design of Experiments, DOE）。利用该 DOE 数据训练出一个机器学习预测模型，旨在“替代”求解器，从而<strong>预测未来理论试验的仿真结果</strong>。</p>
+<p><img alt="碰撞场景变量（安全带传感器、安全气囊传感器）" src="../img/fem/crash_scenario.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+碰撞场景变量：速度、平移、旋转
+</i>
+</div>
+<p><br/></p>
+<p>通过六次随机实验对该预测模型进行了验证；结果表明，在最优触发偏移时间下，预测的 HIC 值与计算出的 HIC 值之间差异较小。</p>
+<p><img alt="验证实验" src="../img/fem/validation.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+验证实验
+</i>
+</div>
+<p><br/></p>
+<p>该研究的结论表明，车辆可以利用此类功能，根据事故发生时的具体情况，对安全系统设置进行优化调整，从而最大限度地减少人员伤害。此外，预测模型可以利用从实际运行车辆中获取的数据（类似于本研究中 Carla 平台所提供的数据）进行持续更新。这类机器学习模型可进一步优化并集成至车辆的控制模块中，从而能够持续收集来自各类常用传感器（如监测速度、距离、角度、重叠度等参数的传感器）的数据。在事故即将发生前，<strong>预测模型</strong>即可调用这些数据作为输入信息。随后，模型能够根据事故临界时刻的精确输入数据，确定安全装置（如安全带、安全气囊或其他安全机制）的<strong>最佳启动时机</strong>。其核心目标始终是最大限度地减轻车内乘员所受的伤害。</p>
+<h2 id="电动汽车摇臂设计的优化与快速验证">电动汽车摇臂设计的优化与快速验证</h2>
+<p>在本研究中，借助优化与机器学习方法，对电动汽车摇臂设计进行了优化及快速验证。</p>
+<p><img alt="电动汽车平台以 60 km/h 的速度与刚性柱发生侧面碰撞" src="../img/fem/side_collision.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+电动汽车平台以 60 km/h 的速度与刚性柱发生侧面碰撞
+</i>
+</div>
+<p><br/></p>
+<p>本研究重点模拟了锂离子电池驱动的电动汽车（EV）模块平台在以 60 km/h 的速度侧向碰撞刚性柱时的情形。为对平台内的电池进行建模，研究采用了基于等效 Randles 电路的宏观电池模型“BatMac”。</p>
+<p>利用参数化有限元（FE）模型，开展了大量设计实验，从而为机器学习模型构建了训练数据。在此过程中，设计变量包括摇臂板厚度的变化，以及摇臂板沿 y 轴方向位置的变化。</p>
+<p><img alt="侧面碰撞事件中受影响的电池" src="../img/fem/affected_batteries.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+侧面碰撞事件中受影响的电池
+</i>
+</div>
+<p><br/></p>
+<p>基于包含 100 次实验的数据集，研究人员训练了一个机器学习模型，用于预测受损电池的数量以及模型质量。此外，为了进一步缩短仿真时间并减少计算机辅助工程（CAE）工作量，研究中采用了宏观电池模型。该方法使机器学习预测模型能够纳入与受损电池相关的电磁现象，且无需增加侧面碰撞仿真的求解时间。研究通过多种数据分析方法和可视化手段（包括设计变量与响应之间的相关矩阵、成对关系图，以及预测能力评分）评估了该机器学习模型的准确性。结合这些图表及关键性能指标（KPI）进行分析，结果表明该机器学习模型具备足够的准确性，可应用于优化研究。</p>
+<p>该优化研究的目标是在质量受限于特定千克数的前提下，将受损单元的数量降至最低；研究中采用了机器学习模型作为响应面模型。</p>
+<p><img alt="优化研究：受损电池的质量与数量（以质量作为圆的直径）" src="../img/fem/damaged_cells.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+优化研究：受损电池的质量与数量（以质量作为圆的直径）
+</i>
+</div>
+<p><br/></p>
+<p><img alt="优化结果评估" src="../img/fem/validation_results.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+优化结果评估
+</i>
+</div>
+<p><br/></p>
+<p>为验证结果，在无需重新求解模型的情况下，对多种设计方案（涉及调整部件厚度）进行了测试。</p>
+<h2 id="白车身一阶扭转模态预测">白车身一阶扭转模态预测</h2>
+<p>确定车辆白车身（BiW）的一阶扭转模态，是产品开发过程中的一个关键阶段。在产品开发期间，白车身的设计及工程规范可能会经历多种形式的调整。这些调整可能包括几何结构（零部件形状）、零部件厚度，以及材料或连接方式等方面的变更。</p>
+<p>每一次设计修改都需要建立新的仿真模型，并重新进行有限元分析，以获取所需的响应数据。在白车身（BiW）的开发周期内，这种迭代式重新设计过程可能需要进行多次。</p>
+<p>为加快这一进程，可利用机器学习构建预测模型，基于车身（BiW）的全新或经修改的有限元（FE）模型，来预测关键的弹性模态或局部模态频率值（例如一阶扭转模态、垂直弯曲模态频率等）。与执行有限元分析相比，该方法能够更迅速地确定这些关键数值。此外，它还支持开展多种“假设性”方案研究，且无需耗费大量的分析时间，从而能够更快地评估各项修改方案的成败。</p>
+<p>本研究采用多种车型的白车身（BiW）有限元（FE）模型作为输入数据。这种机器学习方法（亦称为“基于特征”的方法）直接利用有限元模型及其标量值作为输入，而无需依赖特定参数。在训练过程中，该方法会自动从每个有限元模型中提取特征，并将所提取的数据用作输入。研究共使用了100个不同的有限元模型进行训练。</p>
+<p><img alt="用作训练输入的各类白车身有限元模型" src="../img/fem/training_input.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+用作训练输入的各类白车身有限元模型
+</i>
+</div>
+<p><br/></p>
+<p>针对每个有限元（FE）模型，确定了与一阶扭转模态和一阶垂直弯曲模态相对应的频率值，并将这些值用作训练机器学习预测模型的响应。</p>
+<p><img alt="用于训练的已标注响应" src="../img/fem/labelled_response.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+用于训练的已标注响应
+</i>
+</div>
+<p><br/></p>
+<p>机器学习模型完成训练后，可通过各类指标（如平均绝对误差等）以及关键绩效指标（KPI）图表，呈现其准确性和性能方面的洞察。</p>
+<p><img alt="KPI 目标与预测对比叠加图" src="../img/fem/KPI_targets.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+KPI 目标与预测对比叠加图
+</i>
+</div>
+<p><br/></p>
+<p><img alt="全新的白车身（BiW）有限元模型，预测器对此尚不知晓" src="../img/fem/new_BiW_FE.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+全新的白车身（BiW）有限元模型，预测器对此尚不知晓
+</i>
+</div>
+<p><br/></p>
+<p>对于任何新的白车身（BiW）有限元（FE）模型变体——无论其所属车型系列是否相同——经过训练的机器学习模型均可在几秒钟内给出各项标记响应的预测结果，并提供相应的置信区间。</p>
+<p><img alt="预测结果与误差" src="../img/fem/prediction_error.png"/></p>
+<div class="div" style="text-align: center">
+<i>
+预测结果与误差
+</i>
+</div>
+<p><br/></p>
+<h2 id="参考">参考</h2>
+<ul>
+<li><a href="https://www.nafems.org/downloads/dropbox/nologin/nrc24_italy/extended-abstracts/3a-1-selected_applications_of_machine_learning_in_simulation_results_prediction.pdf#1">Carla 与有限元碰撞分析的结合方式</a></li>
+<li><a href="https://github.com/OpenCourant/OpenCourant">有限元求解器</a></li>
+</ul></div>
+</div>
+</div><footer>
+<hr/>
+<div role="contentinfo">
+<!-- Copyright etc -->
+<p>OpenHUTB 版权所有 © 2026</p>
+</div>
+</footer>
+</div>
+</div>
+</section>
+</div>
+<div aria-label="Versions" class="rst-versions" role="note">
+<span class="rst-current-version" data-toggle="rst-current-version">
+<span>
+<a href="https://github.com/OpenHUTB/template" style="color: #fcfcfc">OpenHUTB</a>
+</span>
+</span>
+</div>
+<script src="../js/jquery-3.6.0.min.js"></script>
+<script>var base_url = "..";</script>
+<script src="../js/theme_extra.js"></script>
+<script src="../js/theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+<script src="../js/umlconvert.js"></script>
+<script src="../search/main.js"></script>
+<script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+</body>
+</html>
