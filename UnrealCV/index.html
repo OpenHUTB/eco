@@ -6,14 +6,14 @@
 <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="../img/favicon.ico" rel="shortcut icon"/>
-<title>UnrealCV：将计算机视觉与虚幻引擎连接起来 - OpenHUTB 生态</title>
+<title>UnrealCV - OpenHUTB 生态</title>
 <link href="../css/theme.css" rel="stylesheet"/>
 <link href="../css/theme_extra.css" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" rel="stylesheet"/>
 <link href="../extra.css" rel="stylesheet"/>
 <script>
         // Current page data
-        var mkdocs_page_name = "UnrealCV\uff1a\u5c06\u8ba1\u7b97\u673a\u89c6\u89c9\u4e0e\u865a\u5e7b\u5f15\u64ce\u8fde\u63a5\u8d77\u6765";
+        var mkdocs_page_name = "UnrealCV";
         var mkdocs_page_input_path = "UnrealCV.md";
         var mkdocs_page_url = null;
       </script>
@@ -44,6 +44,32 @@
 <li class="toctree-l1"><a class="reference internal" href="../fem/">引擎</a>
 </li>
 </ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal current" href="#">UnrealCV</a>
+<ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="#概述">概述</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#两种使用方式">两种使用方式</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#提供的数据类型">提供的数据类型</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#新特性">新特性</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#unrealcv-面向-unrealzoo-的开发">UnrealCV 面向 UnrealZoo 的开发</a>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#安装方法">安装方法</a>
+<ul>
+<li class="toctree-l3"><a class="reference internal" href="#安装服务端server">安装服务端（Server）</a>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#安装客户端client">安装客户端（Client）</a>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#参考">参考</a>
+</li>
+</ul>
+</li>
+</ul>
 </div>
 </div>
 </nav>
@@ -56,7 +82,7 @@
 <div class="rst-content"><div aria-label="breadcrumbs navigation" role="navigation">
 <ul class="wy-breadcrumbs">
 <li><a aria-label="Docs" class="icon icon-home" href=".."></a></li>
-<li class="breadcrumb-item active">UnrealCV：将计算机视觉与虚幻引擎连接起来</li>
+<li class="breadcrumb-item active">UnrealCV</li>
 <li class="wy-breadcrumbs-aside">
 <a href="https://github.com/OpenHUTB/eco/edit/master/docs/UnrealCV.md"> 编辑页面</a>
 </li>
@@ -65,13 +91,77 @@
 </div>
 <div class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
 <div class="section" itemprop="articleBody">
-<h1 id="unrealcv将计算机视觉与虚幻引擎连接起来">UnrealCV：将计算机视觉与虚幻引擎连接起来</h1>
+<div><h1 id="unrealcv将计算机视觉与虚幻引擎连接起来">UnrealCV：将计算机视觉与虚幻引擎连接起来</h1>
+<h2 id="概述">概述</h2>
+<p><a href="https://github.com/unrealcv/unrealcv">UnrealCV</a> 是一个帮助计算机视觉研究者基于虚幻引擎（Unreal Engine, UE）构建虚拟世界的项目。它以插件形式扩展虚幻引擎，在虚幻引擎与外部视觉程序之间架起桥梁，让研究者可以从虚拟场景中获取图像、物体位置、深度等带标注的数据，用于算法的训练和验证。</p>
+<p>UnrealCV 主要提供两部分能力：</p>
+<ol>
+<li>一套用于与虚拟世界交互的 UnrealCV 命令，可在场景中查询物体、控制相机、获取标注信息。</li>
+<li>虚幻引擎与外部程序（例如 PyTorch、TensorFlow）之间的通信，完成数据交互。</li>
+</ol>
+<h2 id="两种使用方式">两种使用方式</h2>
+<p>UnrealCV 有两种使用方式，适应不同的熟悉程度：</p>
+<ul>
+<li>
+<p><strong>使用嵌入了 UnrealCV 的已编译游戏二进制</strong></p>
+<p>这种方式和运行一个游戏一样简单，不需要掌握虚幻引擎相关知识。</p>
+</li>
+<li>
+<p><strong>把 UnrealCV 插件安装到虚幻引擎中，借助编辑器搭建新的虚拟世界</strong></p>
+</li>
+</ul>
+<h2 id="提供的数据类型">提供的数据类型</h2>
+<p>技术示例 RealisticRendering 可以从同一场景生成多种视觉标注数据，用于计算机视觉研究：</p>
+<ul>
+<li><strong>图像（Image）</strong>：相机视角下的真实感渲染画面。</li>
+<li><strong>目标掩码（Object Mask）</strong>：物体级别的实例分割标注。</li>
+<li><strong>深度图（Depth）</strong>：场景中各点到相机的深度信息。</li>
+<li><strong>表面法向量（Surface Normal）</strong>：物体表面的朝向信息。</li>
+</ul>
+<p><img alt="RealisticRendering 示例场景生成的四类视觉数据" src="../img/unrealcv/homepage_teaser.png"/></p>
+<div class="div" style="text-align: center">
+<i>从同一场景生成的图像、目标掩码、深度图与表面法向量。</i>
+</div>
+<h2 id="新特性">新特性</h2>
+<ul>
+<li>支持虚幻引擎 5.2 及更新版本。</li>
+<li>光流图像采集：通过命令 <code>vget /camera/[id]/optical_flow [format]</code> 获取光流图。</li>
+<li>调用蓝图函数：通过 <code>vbp [obj_name] [func_name] [arg1] [arg2] ...</code> 命令，在 Python 中调用任意蓝图函数。</li>
+<li>服务端与客户端之间在 Linux 下的 RPC 通信，帧率更高、更可靠。</li>
+<li>一组用于相机控制和物体操作的新命令，更多信息参见命令系统文档。</li>
+</ul>
+<h2 id="unrealcv-面向-unrealzoo-的开发">UnrealCV 面向 UnrealZoo 的开发</h2>
+<p><a href="https://docs.unrealcv.org/en/latest/unrealcv_plus/index.html">UnrealCV 面向 UnrealZoo 的开发</a>是持续迭代的功能面，在进入通用开源插件之前，会先在 UnrealZoo 中测试。这些功能目前仅在受支持的 UnrealZoo 环境中可用；除非出现在主命令系统文档中，否则不属于开源命令契约的一部分。</p>
+<p>运行时 MCP 的公开客户端、示例以及一个智能体技能，可在 <a href="https://github.com/lizi-Margin/unrealcv-runtime-mcp">unrealcv-runtime-mcp</a> 获取。虚幻引擎 C++ 运行时 MCP 服务端目前尚未开源。</p>
+<h2 id="安装方法">安装方法</h2>
+<h3 id="安装服务端server">安装服务端（Server）</h3>
+<ol>
+<li>下载源码，放入某个 C++ 虚幻引擎工程的 Plugin 文件夹。</li>
+<li>用 Visual Studio 启动该 C++ 工程，UnrealCV 会在同一时间完成编译；注意 Visual Studio 版本要与所用虚幻引擎版本兼容。</li>
+<li>要检查 UnrealCV 是否安装成功，可在控制台（按键盘左上角的反引号键调出控制台）执行 <code>vget /unrealcv/status</code>。</li>
+</ol>
+<h3 id="安装客户端client">安装客户端（Client）</h3>
+<p>只需运行：</p>
+<div class="highlight"><pre><span></span><code>pip install unrealcv
+</code></pre></div>
+<blockquote>
+<p>提示：更多带 UnrealCV 的预编译虚幻引擎二进制，可在 UnrealZoo 中找到。</p>
+</blockquote>
+<h2 id="参考">参考</h2>
+<ul>
+<li><a href="https://github.com/unrealcv/unrealcv">UnrealCV 源码仓库</a></li>
+<li><a href="http://docs.unrealcv.org">UnrealCV 官方文档</a></li>
+<li><a href="http://unrealcv.github.io/tutorial/getting_started.html">入门教程：Getting Started</a></li>
+</ul></div>
 </div>
 </div><footer>
+<div aria-label="Footer Navigation" class="rst-footer-buttons" role="navigation">
+<a class="btn btn-neutral float-left" href="../fem/" title="引擎"><span class="icon icon-circle-arrow-left"></span> 前一页</a>
+</div>
 <hr/>
 <div role="contentinfo">
 <!-- Copyright etc -->
-<p>OpenHUTB 版权所有 © 2026</p>
+<p>OpenHUTB 版权所有 © 2027</p>
 </div>
 </footer>
 </div>
@@ -83,6 +173,7 @@
 <span>
 <a href="https://github.com/OpenHUTB/eco" style="color: #fcfcfc">OpenHUTB</a>
 </span>
+<span><a href="../fem/" style="color: #fcfcfc">« 前一页</a></span>
 </span>
 </div>
 <script src="../js/jquery-3.6.0.min.js"></script>
