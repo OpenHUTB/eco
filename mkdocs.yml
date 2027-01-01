@@ -60,6 +60,7 @@ copyright: OpenHUTB 版权所有 &copy; {year}
 nav:
 - 简介: 'index.md'
 - 引擎: 'fem.md'
+- UnrealCV: 'UnrealCV.md'
 
 # - mdx_math 用于行内公式显示
 markdown_extensions:
