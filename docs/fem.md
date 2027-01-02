@@ -18,7 +18,8 @@
 ## 整车正面碰撞结果预测
 
 在车辆开发过程中，正面碰撞是各类有限元分析中最常见的一种。本研究通过训练机器学习模型，能够在无需进行完整有限元分析的情况下，快速预测理论设计方案在正面碰撞中的表现。这使得研究人员能够在不增加额外设计工作量或计算耗时的情况下，开展多种“假设性”方案（“what-if” studies）的性能评估。
-![整车碰撞 @56.3 km/h](./img/fem/full_vehicle_crash.png)
+
+![整车碰撞 56.3千米/小时](./img/fem/full_vehicle_crash.png)
 <div class="div" style="text-align: center">
 <i>
 整车碰撞 @56.3 km/h
